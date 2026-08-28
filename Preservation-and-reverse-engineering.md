@@ -43,6 +43,8 @@ The genuine Millennium Atari FAT12 `MILL22B.INF` (84,720 bytes, SHA-256 `e315b0e
 
 English `TITLE.LIB` has 38 entries; P00 is a 320×200 indexed title frame. English `GX.LIB` has 180 entries; `IMG00`/`IMG01` are recovered canvas evidence. `LAST.LIB` supplies codec-2 indexed-bitmap evidence. RGB6 palette/translation data are retained per supplied release; Spanish pixels are never recoloured with English data.
 
+The only live standalone launcher document is Spanish FAT12 `MILL.BAT` (437 bytes, SHA-256 `1fbb8246d496a6b3a35759a917ef7ae7ba36487de73104f2df81f5a1f8d9f474`). It preserves the original `IBM`, `IBM e`, `IBM m`, `TANDY`, and `EGA320` launch choices; it is not gameplay-control evidence. Embedded English/Spanish static text also contains literal prompts for space/left button and mouse/keyboard modes, but no caller-connected code proves bindings. They remain inspectable original text, never SDL mappings. Apparent Spanish README records in FAT allocation slack are excluded because they are not live files.
+
 ### Deuteros Amiga bundles and Atari binaries
 
 Deuteros bundle headers are 60-byte big-endian records with five offsets; first two carry size/mode/object-count. Recovered channel records begin with 10 bytes state then big-endian opcodes `$00..$14`. Palette data are RGB4. Four-plane RLE layouts, indexed payload boundaries and 14-byte Paula descriptors are independently validated. Current audio covers known initial playback only.
