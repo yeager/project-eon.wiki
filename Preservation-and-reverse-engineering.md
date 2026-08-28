@@ -22,7 +22,7 @@ Each evidence addition records release/platform/language, file size/hash, disk/a
 
 | Game | Recognised releases | Current runtime boundary |
 | --- | --- | --- |
-| Millennium 2.2 | DOS English/Spanish, Amiga English, Atari ST English | English DOS P00 title, verified hand-off, GX canvas and immutable save evidence; remaining paths bounded |
+| Millennium 2.2 | DOS English/Spanish, Amiga English, Atari ST English | English DOS P00 title and local title-input boundary; GX canvas and immutable save are inspection evidence only; remaining paths bounded |
 | Deuteros | Amiga English, Atari ST English | Amiga opening VM/palette/bitmap/initial-audio and title-stage evidence; Atari bootstrap bounded |
 
 ## Media and format knowledge
