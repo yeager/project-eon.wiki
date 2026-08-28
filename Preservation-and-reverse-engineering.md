@@ -1,0 +1,103 @@
+# Project Eon: preservation and reverse engineering
+
+> This wiki records observed bytes, bounded code paths, and Project Eon's current SDL runtime. It is not a complete manual for the original games. A control or meaning is named only where independently evidenced.
+
+## Preservation contract
+
+Project Eon is a preservation-first SDL3 reimplementation of Millennium 2.2 and Deuteros. Recognised user-supplied media are content-identified by hashes, recursively scanned, and read in place. The project never unpacks, copies, installs, mutates, redistributes, or commits commercial game data. Malformed formats and unproven code paths fail closed at explicit boundaries.
+
+Original presentation uses recovered pixels. Modern presentation may add renderer-only chrome, but must not alter logic, saves, or original asset bytes. Target support means the supplied release is identified and preserved; it is not a parity claim and never permits fallback to another platform/language.
+
+## Evidence model
+
+1. **Verified bytes**: exact range, file/disk offset or runtime address, SHA-256.
+2. **Verified code path**: instructions/control flow proven only to a named boundary.
+3. **Observed behaviour**: captured from genuine media/runtime without extrapolation.
+4. **Inference**: labelled and never promoted to implementation fact.
+5. **Unknown**: a hard stop, never a reason to synthesize behaviour.
+
+Each evidence addition records release/platform/language, file size/hash, disk/archive offset, runtime address, byte-range hash, uncertainty, and malformed/tamper test. The authoritative hash ledger is [PRESERVATION.md](https://github.com/yeager/project-eon/blob/main/docs/PRESERVATION.md); method and hypotheses live in [research.md](https://github.com/yeager/project-eon/blob/main/docs/research.md).
+
+## Recognised corpus
+
+| Game | Recognised releases | Current runtime boundary |
+| --- | --- | --- |
+| Millennium 2.2 | DOS English/Spanish, Amiga English, Atari ST English | English DOS P00 title, verified hand-off, GX canvas and immutable save evidence; remaining paths bounded |
+| Deuteros | Amiga English, Atari ST English | Amiga opening VM/palette/bitmap/initial-audio and title-stage evidence; Atari bootstrap bounded |
+
+## Media and format knowledge
+
+### Archives, FAT12, ADF
+
+Nested ZIP handling bounds output, validates Deflate completion, CRC-32 and SHA-256. FAT12 parsing validates geometry, root directory, cluster-chain bounds and cycles before a file becomes readable. It serves DOS floppies and Millennium Atari ST media; output is never written back.
+
+The Spanish Millennium DOS image is 720 KiB FAT12 with 512-byte sectors, two sectors/cluster, two FATs and 112 root slots. Names alone are never proof; each range is checked against original media.
+
+ADF geometry is 80 tracks × 2 sides × 11 sectors × 512 bytes. AmigaDOS carry-around checksums are verified where a standard filesystem exists. Deuteros's `DOS\0` system disk and `DEU\0` custom/protected disk are distinct: custom data are never misrepresented as AmigaDOS. Raw track requests remain raw-offset evidence until loader semantics are proven.
+
+### Millennium DOS LIB resources
+
+`TITLE.LIB` and `GX.LIB` have a six-byte banked header (count, directory offset, 64 KiB bank) and 12-byte entries (16-bit resource offset, bank, reserved zero, NUL-padded eight-character name). The parser rejects invalid flags/padding, duplicate names, non-monotonic resources and out-of-range data.
+
+English `TITLE.LIB` has 38 entries; P00 is a 320×200 indexed title frame. English `GX.LIB` has 180 entries; `IMG00`/`IMG01` are recovered canvas evidence. `LAST.LIB` supplies codec-2 indexed-bitmap evidence. RGB6 palette/translation data are retained per supplied release; Spanish pixels are never recoloured with English data.
+
+### Deuteros Amiga bundles and Atari binaries
+
+Deuteros bundle headers are 60-byte big-endian records with five offsets; first two carry size/mode/object-count. Recovered channel records begin with 10 bytes state then big-endian opcodes `$00..$14`. Palette data are RGB4. Four-plane RLE layouts, indexed payload boundaries and 14-byte Paula descriptors are independently validated. Current audio covers known initial playback only.
+
+`MILENIUM.TOS` has PRG header `0x601a` and a validated 227-site relocation stream; no selected load base or relocated image is invented. Deuteros Atari vectors/raw load overlap are preserved as byte geometry only; XBIOS/callback/resource semantics are boundaries.
+
+## Execution maps, not gameplay claims
+
+### Millennium DOS
+
+English 16-bit binaries are treated as flat loaded images. `TITLES.EXE` title resource/poll/hand-off and `2200AD.EXE` startup/main-loop are hash-locked. The loop recognises raw actions `0x0b`, `0x0c`, and F-key scan-code range `0x3b..0x44`; these numbers are not yet original gameplay command names.
+
+F8's `C6 06 30 DA 00` changes private, initially unknown runtime byte `$da30` to zero before any call/conditional branch. It is an evidence overlay, never a COM/save write. F8 preflight/selector/record traces stop at opaque helpers. English-only action `$0b` observes and toggles `$07f9` before opaque helper `$0666`; Spanish shares handler bytes but lacks a proven matching dispatch route.
+
+### Millennium Amiga/Atari and Deuteros
+
+Millennium Amiga loader requests and Atari bootstrap/config traps stop at verified raw boundaries; no unproven decompressor, OS trap, transform or game loop is emulated.
+
+Deuteros Amiga bootstrap evidence loads `$2c00/$1600 → $12800`; profile-zero requests raw stage `$5800/$4200 → $20000` and enters `$21734`. Return-dependent title tails record `$206a0 → $12ff8`, literal profiles 2/4/3 at `$12ffc`, then stop before `JMP $12800`. Predecessor returns must be caller-observed; no controller value is fabricated. Deuteros Atari stops before unproven OS callbacks/resource semantics.
+
+## Running safely
+
+```sh
+cmake -S . -B build -G Ninja -DEON_REAL_DATA_DIR=/path/to/game-data
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+./build/project-eon --inspect /path/to/game-data
+./build/project-eon --verify-data millennium --data /path/to/release
+./build/project-eon --game millennium --platform dos --presentation original --data /path/to/release
+./build/project-eon --game deuteros --platform amiga --presentation modern --data /path/to/release
+```
+
+`--data` and `--data-dir` are aliases. Defaults are `~/.projecteon` on Linux/macOS and `<install-directory>\data` on Windows; checking a missing default does not create it. Launcher strings use PO catalogues, including Swedish; original in-game text stays in supplied data.
+
+## Controls actually evidenced
+
+These are Project Eon SDL controls, **not** an asserted original-game key reference.
+
+| Context | Control | Verified effect |
+| --- | --- | --- |
+| Launcher | Left/Right | Select game card |
+| Launcher | Up/Down | Select platform when not forced by CLI |
+| Launcher | Enter, Space, click | Start selected card |
+| Launcher | D | Open/refresh scanner |
+| Launcher | F1 | Original/Modern presentation |
+| Launcher | Escape | Quit, or return to menu without direct `--game` |
+| Millennium English DOS title | Any non-Escape/non-F1 key | Signals recovered DOS availability poll; may take one-way verified hand-off |
+| Millennium DOS evidence | Left/Right | Page immutable `2200SAVE.I` evidence |
+| Millennium DOS evidence | F1–F10 | Raw scan-code/evidence traces only; no gameplay names claimed |
+| Deuteros Amiga opening | Hold Space/Enter | Held physical signal into recovered VM timing/gate; not proven original title-selection binding |
+
+No complete original keyboard/mouse reference, save/load semantics, menu meanings, special-action meanings, or full-game controls have been recovered.
+
+## Primary records
+
+- [Hash ledger and execution evidence](https://github.com/yeager/project-eon/blob/main/docs/PRESERVATION.md)
+- [Research method](https://github.com/yeager/project-eon/blob/main/docs/research.md)
+- [Millennium DOS analysis](https://github.com/yeager/project-eon/blob/main/docs/generated/dos-millennium.md)
+- [Deuteros Amiga boot analysis](https://github.com/yeager/project-eon/blob/main/docs/generated/deuteros-amiga-boot.md)
+- [GX canvas analysis](https://github.com/yeager/project-eon/blob/main/docs/generated/millennium-dos-gx-canvas.md)
