@@ -1,28 +1,28 @@
 # Project Eon Wiki
 
-Project Eon är en preservation-first SDL3-reimplementation av **Millennium 2.2** och **Deuteros**. Originaldata är användarägd, hash-identifierad och läses direkt från media; den packas aldrig upp, kopieras, ändras eller distribueras av projektet.
+Project Eon is a preservation-first SDL3 reimplementation of **Millennium 2.2** and **Deuteros**. Original game data are user supplied, hash-identified, and read directly from their media; Project Eon never unpacks, copies, modifies, or redistributes commercial data.
 
-Wikin skiljer strikt mellan verifierade byte/kodvägar, observerat beteende, hypoteser och okända gränser. Den påstår inte spelparitet och gissar aldrig okända originalfunktioner.
+This wiki keeps verified bytes and code paths separate from observations, hypotheses, and unknown boundaries. It does not claim full game parity or invent missing original behaviour.
 
 ## Index
 
-- [Preservation and reverse engineering](Preservation-and-reverse-engineering) — teknisk referens för format, filmedia, hashade disassembly-gränser, säkra körkommandon och endast verifierade kontroller.
-- [Repository README](https://github.com/yeager/project-eon#readme) — överblick, bygge och paketering.
-- [Preservation hash ledger](https://github.com/yeager/project-eon/blob/main/docs/PRESERVATION.md) — filoffset, runtime-adresser, SHA-256 och osäkerhetsgränser.
-- [Research method](https://github.com/yeager/project-eon/blob/main/docs/research.md) — reproducerbar reverse-engineering-metod.
+- [Preservation and reverse engineering](Preservation-and-reverse-engineering) — technical reference for media formats, hash-locked disassembly boundaries, safe run commands, and only evidenced controls.
+- [Repository README](https://github.com/yeager/project-eon#readme) — overview, build instructions, and packaging status.
+- [Preservation hash ledger](https://github.com/yeager/project-eon/blob/main/docs/PRESERVATION.md) — file offsets, runtime addresses, SHA-256 identities, and uncertainty boundaries.
+- [Research method](https://github.com/yeager/project-eon/blob/main/docs/research.md) — reproducible reverse-engineering process.
 
-## Evidensnivåer
+## Evidence levels
 
-| Nivå | Betydelse |
+| Level | Meaning |
 | --- | --- |
-| Verifierade byte | Exakt media-/kodintervall med offset/adress och SHA-256. |
-| Verifierad kodväg | Kontrollflöde bevisat endast fram till angiven gräns. |
-| Observerat beteende | Äkta media/runtime utan extrapolering. |
-| Hypotes | Märkt slutsats, aldrig implementationsfakta. |
-| Okänt | Hård preservation-gräns; inga syntetiska data. |
+| Verified bytes | Exact media/code range with offset/address and SHA-256. |
+| Verified code path | Control flow proved only to its stated boundary. |
+| Observed behaviour | Genuine runtime/media observation without extrapolation. |
+| Inference | Labelled hypothesis, never implementation authority. |
+| Unknown | Hard preservation boundary; no synthetic data are introduced. |
 
-## Aktuellt läge
+## Current status
 
-Den nuvarande SDL-runtimen fokuserar på verifierbara delar: Millennium DOS engelska titel/canvas/evidensvy samt Deuteros Amiga-opening- och titelstadie-evidens. Andra igenkända plattformar bevaras, skannas och rapporteras även där gameplay-paritet ännu saknas.
+The current SDL runtime deliberately focuses on verifiable paths: Millennium English DOS title/canvas/evidence views and Deuteros Amiga opening/title-stage evidence. Other recognised platforms are preserved, scanned, and reported even where gameplay parity is not yet recovered.
 
-Kontrollerna i den tekniska sidan är **Project Eon-kontroller**, inte en gissad manual till originalspelen. För bidrag: håll kommersiella data utanför Git och dokumentera alltid verkliga media, byteoffset, hash, runtime-adress, osäkerhet och tamper-test.
+Controls listed in the technical reference are **Project Eon controls**, not a guessed manual for the original games. Contributions must keep commercial data out of Git and record real-media hashes, byte offsets, runtime addresses, uncertainty, and tamper tests.
