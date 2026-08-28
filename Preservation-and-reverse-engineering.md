@@ -53,7 +53,7 @@ Deuteros bundle headers are 60-byte big-endian records with five offsets; first 
 
 English 16-bit binaries are treated as flat loaded images. `TITLES.EXE` title resource/poll/hand-off and `2200AD.EXE` startup/main-loop are hash-locked. The loop recognises raw actions `0x0b`, `0x0c`, and F-key scan-code range `0x3b..0x44`; these numbers are not yet original gameplay command names.
 
-F8's `C6 06 30 DA 00` changes private, initially unknown runtime byte `$da30` to zero before any call/conditional branch. It is an evidence overlay, never a COM/save write. F8 preflight/selector/record traces stop at opaque helpers. English-only action `$0b` observes and toggles `$07f9` before opaque helper `$0666`; Spanish shares handler bytes but lacks a proven matching dispatch route.
+F8's `C6 06 30 DA 00` changes private, initially unknown runtime byte `$da30` to zero before any call/conditional branch. It is an evidence overlay, never a COM/save write. F8 preflight/selector/record traces stop at opaque helpers. English-only action `$0b` observes and toggles `$07f9` before opaque helper `$0666`; Spanish shares handler bytes but lacks a proven matching dispatch route. The helper's `$0666..$0681` prefix maps to executable `+0x0566`, is 28 bytes, and hashes to `8dc7586f3809a14f3ed6acd601cd42486841adb9d9cb09d3e9b1ed727329e485`; it stops at `$067b → $05f7` without dereferencing its native segment/table or invoking the helper.
 
 ### Millennium Amiga/Atari and Deuteros
 
