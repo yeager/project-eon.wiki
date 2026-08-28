@@ -53,7 +53,7 @@ Deuteros bundle headers are 60-byte big-endian records with five offsets; first 
 
 ### Millennium DOS
 
-English 16-bit binaries are treated as flat loaded images. `TITLES.EXE` title resource/poll/hand-off and `2200AD.EXE` startup/main-loop are hash-locked. The loop recognises raw actions `0x0b`, `0x0c`, and F-key scan-code range `0x3b..0x44`; these numbers are not yet original gameplay command names.
+English 16-bit binaries are treated as flat loaded images. `TITLES.EXE` title resource/poll/hand-off and `2200AD.EXE` startup/main-loop are hash-locked. The latter loop's CALL at `$d3db` is a 16-bit near call: `$d3de + $3b27` wraps to `$0f05`, not `$10f05`. Its seven bytes (executable `+$e05`) are `b4 06 b2 ff cd 21 c3`, SHA-256 `96715350de2c4a159dd994b1c40dafb21c038f38f52937aa1a54491485146dc6`: DOS nonblocking console input followed by return. The loop recognises raw actions `0x0b`, `0x0c`, and F-key scan-code range `0x3b..0x44`; these numbers are not yet original gameplay command names. This is static evidence only: Project Eon does not enter `2200AD.EXE` from the title boundary.
 
 `TITLES.EXE`'s complete input caller range proves only an AL-zero/nonzero test: every nonzero result takes one exit path, with no scan-code comparison, key name or control binding. Its static post-input bytes include `LOADING    2`, but they reach an unrecovered private interrupt wrapper. The launcher keeps showing the recovered original P00 title frame after input availability; it never draws a synthetic loading screen or claims that the process exit, DOS return, `2200ad.exe` request, GX selection or game startup occurred.
 
@@ -107,9 +107,8 @@ These are Project Eon SDL controls, **not** an asserted original-game key refere
 | Launcher | Gamepad D-pad Up/Down | Select platform when not forced by CLI |
 | Launcher | Gamepad South/A or Start | Start selected card |
 | Launcher | Gamepad Back | Quit, or return to menu without direct `--game` |
-| Millennium English DOS title | Any non-Escape/non-F1 key | Signals recovered DOS availability poll; may take one-way verified hand-off |
-| Millennium DOS evidence | Left/Right | Page immutable `2200SAVE.I` evidence |
-| Millennium DOS evidence | F1–F10 | Raw scan-code/evidence traces only; no gameplay names claimed |
+| Millennium English DOS title | Any non-Escape/non-F1 key | Signals recovered DOS availability poll; launcher remains at the title boundary |
+| Millennium DOS static evidence | Left/Right, F1–F10 | No live SDL binding; raw save/action paths are inspectable preservation evidence only |
 | Deuteros Amiga opening | Hold Space/Enter | Held physical signal into recovered VM timing/gate; not proven original title-selection binding |
 | Deuteros Amiga opening | Hold gamepad South/A | Same held physical signal as Space/Enter; no additional title/game action is inferred |
 

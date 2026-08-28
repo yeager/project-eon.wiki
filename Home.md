@@ -24,6 +24,6 @@ This wiki keeps verified bytes and code paths separate from observations, hypoth
 
 ## Current status
 
-The current SDL runtime deliberately focuses on verifiable paths: Millennium English DOS title/canvas/evidence views and Deuteros Amiga opening/title-stage evidence. Other recognised platforms are preserved, scanned, and reported even where gameplay parity is not yet recovered.
+The current SDL runtime deliberately focuses on verifiable paths: the Millennium English DOS title boundary and Deuteros Amiga opening/title-stage evidence. Other recognised platforms are preserved, scanned, and reported even where gameplay parity is not yet recovered. `2200AD.EXE`, GX canvas selection, game simulation, and save execution remain unrecovered rather than being guessed.
 
 Controls listed in the technical reference are **Project Eon controls**, not a guessed manual for the original games. Contributions must keep commercial data out of Git and record real-media hashes, byte offsets, runtime addresses, uncertainty, and tamper tests.
