@@ -57,7 +57,7 @@ F8's `C6 06 30 DA 00` changes private, initially unknown runtime byte `$da30` to
 
 ### Millennium Amiga/Atari and Deuteros
 
-Millennium Amiga loader requests and Atari bootstrap/config traps stop at verified raw boundaries; no unproven decompressor, OS trap, transform or game loop is emulated.
+Millennium Amiga loader requests and Atari bootstrap/config traps stop at verified raw boundaries; no unproven decompressor, OS trap, transform or game loop is emulated. One independently admitted Amiga resident entry records a negative-`D3` branch at `$6850e → $68598`. The 100-byte continuation at ADF `+$16998` has SHA-256 `716e8bf1db5d7cad89a0074cf6fe7cc6a0a66d73379814bac181a5f6c4a9e500`; it contains an external `JMP $7bcf8` at `$685ee` and a local alternate terminal tail at `$685f4..$685fd` (ADF `+$169f4`, SHA-256 `5b120eaef941ac336d22e4f76adaeefd8c1d6795d105685f048074edd49c3a6c`). The tail's two encoded `$2800` immediates and `RTS` are recorded, but neither predecessor predicate, register effect, or external target is executed or assigned gameplay meaning.
 
 Deuteros Amiga bootstrap evidence loads `$2c00/$1600 → $12800`; profile-zero requests raw stage `$5800/$4200 → $20000` and enters `$21734`. Return-dependent title tails record `$206a0 → $12ff8`, literal profiles 2/4/3 at `$12ffc`, then stop before `JMP $12800`. Predecessor returns must be caller-observed; no controller value is fabricated. Deuteros Atari stops before unproven OS callbacks/resource semantics.
 
