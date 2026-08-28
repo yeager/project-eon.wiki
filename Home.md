@@ -8,6 +8,7 @@ This wiki keeps verified bytes and code paths separate from observations, hypoth
 
 - [Preservation and reverse engineering](Preservation-and-reverse-engineering) — technical reference for media formats, hash-locked disassembly boundaries, safe run commands, and only evidenced controls.
 - [Repository README](https://github.com/yeager/project-eon#readme) — overview, build instructions, and packaging status.
+- [Parity matrix](https://github.com/yeager/project-eon/blob/main/docs/PARITY.md) — release-by-release distinction between recognised media, bounded startup, original presentation, and unrecovered parity.
 - [Preservation hash ledger](https://github.com/yeager/project-eon/blob/main/docs/PRESERVATION.md) — file offsets, runtime addresses, SHA-256 identities, and uncertainty boundaries.
 - [Research method](https://github.com/yeager/project-eon/blob/main/docs/research.md) — reproducible reverse-engineering process.
 
