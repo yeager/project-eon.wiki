@@ -102,17 +102,18 @@ These are Project Eon SDL controls, **not** an asserted original-game key refere
 | Launcher | Enter, Space, click | Start selected card |
 | Launcher | D | Open/refresh scanner |
 | Launcher | F1 | Original/Modern presentation |
+| Project Eon modern presentation | F10 | Open/close host graphics settings; Up/Down selects and Left/Right toggles smooth scaling, scanlines, or frame |
 | Launcher | Escape | Quit, or return to menu without direct `--game` |
 | Launcher | Gamepad D-pad Left/Right | Select game card |
 | Launcher | Gamepad D-pad Up/Down | Select platform when not forced by CLI |
 | Launcher | Gamepad South/A or Start | Start selected card |
 | Launcher | Gamepad Back | Quit, or return to menu without direct `--game` |
-| Millennium English DOS title | Any non-Escape/non-F1 key | Signals recovered DOS availability poll; launcher remains at the title boundary |
+| Millennium English DOS title | Any non-Escape/non-F1/non-F10 key | Signals recovered DOS availability poll; launcher remains at the title boundary |
 | Millennium DOS static evidence | Left/Right, F1–F10 | No live SDL binding; raw save/action paths are inspectable preservation evidence only |
 | Deuteros Amiga opening | Hold Space/Enter | Held physical signal into recovered VM timing/gate; not proven original title-selection binding |
 | Deuteros Amiga opening | Hold gamepad South/A | Same held physical signal as Space/Enter; no additional title/game action is inferred |
 
-No complete original keyboard/mouse reference, save/load semantics, menu meanings, special-action meanings, or full-game controls have been recovered.
+The F10 popup is Project Eon renderer chrome, not an original F10 binding. It is consumed before the DOS title poll and changes no original asset, game logic, state, or save. No complete original keyboard/mouse reference, save/load semantics, menu meanings, special-action meanings, or full-game controls have been recovered.
 
 ## Primary records
 
