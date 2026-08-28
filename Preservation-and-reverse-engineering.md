@@ -89,10 +89,15 @@ These are Project Eon SDL controls, **not** an asserted original-game key refere
 | Launcher | D | Open/refresh scanner |
 | Launcher | F1 | Original/Modern presentation |
 | Launcher | Escape | Quit, or return to menu without direct `--game` |
+| Launcher | Gamepad D-pad Left/Right | Select game card |
+| Launcher | Gamepad D-pad Up/Down | Select platform when not forced by CLI |
+| Launcher | Gamepad South/A or Start | Start selected card |
+| Launcher | Gamepad Back | Quit, or return to menu without direct `--game` |
 | Millennium English DOS title | Any non-Escape/non-F1 key | Signals recovered DOS availability poll; may take one-way verified hand-off |
 | Millennium DOS evidence | Left/Right | Page immutable `2200SAVE.I` evidence |
 | Millennium DOS evidence | F1–F10 | Raw scan-code/evidence traces only; no gameplay names claimed |
 | Deuteros Amiga opening | Hold Space/Enter | Held physical signal into recovered VM timing/gate; not proven original title-selection binding |
+| Deuteros Amiga opening | Hold gamepad South/A | Same held physical signal as Space/Enter; no additional title/game action is inferred |
 
 No complete original keyboard/mouse reference, save/load semantics, menu meanings, special-action meanings, or full-game controls have been recovered.
 
