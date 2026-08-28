@@ -35,6 +35,8 @@ The Spanish Millennium DOS image is 720 KiB FAT12 with 512-byte sectors, two sec
 
 ADF geometry is 80 tracks × 2 sides × 11 sectors × 512 bytes. AmigaDOS carry-around checksums are verified where a standard filesystem exists. Deuteros's `DOS\0` system disk and `DEU\0` custom/protected disk are distinct: custom data are never misrepresented as AmigaDOS. Raw track requests remain raw-offset evidence until loader semantics are proven.
 
+The genuine Millennium Atari FAT12 `MILL22B.INF` (84,720 bytes, SHA-256 `e315b0ec01f2fe429fdce101765577b893d031389c540de1fbe43eca121d53e9`) has an isolated `MILL22E.INF` literal at file `+0x11600`. This records original file-chain provenance only: no proven native open, directory selection, decompression, palette association, planar layout, or display path exists, so Project Eon does not render its packed contents.
+
 ### Millennium DOS LIB resources
 
 `TITLE.LIB` and `GX.LIB` have a six-byte banked header (count, directory offset, 64 KiB bank) and 12-byte entries (16-bit resource offset, bank, reserved zero, NUL-padded eight-character name). The parser rejects invalid flags/padding, duplicate names, non-monotonic resources and out-of-range data.
