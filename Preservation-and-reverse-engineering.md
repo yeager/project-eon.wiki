@@ -117,6 +117,12 @@ These are Project Eon SDL controls, **not** an asserted original-game key refere
 
 The F10 popup is Project Eon renderer chrome, not an original F10 binding. It is consumed before the DOS title poll and changes no original asset, game logic, state, or save. No complete original keyboard/mouse reference, save/load semantics, menu meanings, special-action meanings, or full-game controls have been recovered.
 
+## Future reference traces
+
+No local dynamic DOS trace is claimed: the supplied English DOS release is a deflated ZIP, while the available DOSBox mounts only directories or disk images and has no trace debugger. Project Eon never extracts or copies game media to make that tool fit. A valid future trace needs a trace-capable emulator plus an archive-backed/in-memory filesystem (or an independently hash-locked original read-only disk), with emulator/configuration/media hashes, command tail, input timeline, CPU/interrupt/file events recorded.
+
+Deuteros title execution likewise needs user-supplied legal Kickstart/Workbench evidence. A valid transcript records ROM identity/version, Exec base and privilege transitions, `OpenLibrary` results, bootstrap memory `$12ff4..$12ffb`, graphics structures/calls, and custom-register writes. Unknown runtime values are rejected; no synthetic ABI shim is substituted.
+
 ## Primary records
 
 - [Hash ledger and execution evidence](https://github.com/yeager/project-eon/blob/main/docs/PRESERVATION.md)
