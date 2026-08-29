@@ -140,6 +140,10 @@ The callback source interval is separately locked as `$1ee20..$1eebf` (160 bytes
 
 More callback-local routes are now opcode-locked without assigning event meaning. The original mirrors `A0+$04` to `$1ef2e`. Its event-two gate at `$1ee16` either copies caller words `A0+$0a/$0c` to `$1ee10/$1ee12` before an unresolved `$20118` service, or masks a caller word with `$7f`, accepts only `$68/$69`, and derives a two-bit value from `A0+$08` to `$1ffd4`. The byte-one producer selects a `$50` half of the source interval from the low three bits of caller `A0+$08`. All A0 ownership, callbacks, services, input devices and byte meanings remain unresolved.
 
+The Amiga title return path has two byte-locked `graphics.library -$1a4` setup phases. At `$4069a` the first supplies `$12e12`, `$1ffda`, `$20056`, stores the last address at `$2008e`, and loops at `$4071a` while snapshots of `$1ffc8/$1ffce/$1ffd4` still compare equal. A difference reaches the second setup, which substitutes `$1ffe6` for the third address before the existing palette-restoration tail. No library call, poll writer, display allocation, bitplane layout or renderer is inferred.
+
+For Deuteros Atari, the 20-byte, hash-locked continuation immediately after the supervisor callback's `TRAP #14` is now recorded. It reads RAM word `$25f4`, compares `$00071100`, joins at stage `+$f2` on its `BEQ.S`, and contains static BSR targets at `+$800` and `+$1122`. The RAM provenance, XBIOS callback frame/results and both BSR effects remain unexecuted boundaries.
+
 The registration body `$1ef74..$1f051` is separately hash-locked (ADF `+$79f74`, 222 bytes, SHA-256 `f571a8e5e48c29fe3d6f493e503e2a3a0b3328ac4cafb425808eff48804c4f27`): request `$1eefa + $1c` receives 9, `$1eefa + $28` receives descriptor `$1ef48`, and Exec base `$4` is called through vector `-$1ce`. These operands establish an ABI-shaped data path, never a request type, event name, device, or runtime result.
 
 ## Running safely
