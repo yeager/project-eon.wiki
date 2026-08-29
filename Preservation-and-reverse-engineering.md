@@ -267,11 +267,59 @@ unknown releases. The current command is report-only:
 It neither installs, selects, decodes, nor renders a pack. The authoritative
 format and future integration gate are in [MODERN_ASSET_PACK_FORMAT.md](https://github.com/yeager/project-eon/blob/main/docs/MODERN_ASSET_PACK_FORMAT.md).
 
-## Future reference traces
+## Reference-trace capture and assembly
 
-No local dynamic DOS trace is claimed: the supplied English DOS release is a deflated ZIP, while the available DOSBox mounts only directories or disk images and has no trace debugger. Project Eon never extracts or copies game media to make that tool fit. A valid future trace needs a trace-capable emulator plus an archive-backed/in-memory filesystem (or an independently hash-locked original read-only disk), with emulator/configuration/media hashes, command tail, input timeline, CPU/interrupt/file events recorded.
+Reference traces are external, hash-addressed preservation evidence. They are
+not game data, replay scripts, emulator snapshots, or runtime input. Validating
+one proves only that its declared provenance and event grammar are internally
+consistent; it does not prove emulator correctness or gameplay behaviour.
 
-Deuteros title execution likewise needs user-supplied legal Kickstart/Workbench evidence. A valid transcript records ROM identity/version, Exec base and privilege transitions, `OpenLibrary` results, bootstrap memory `$12ff4..$12ffb`, graphics structures/calls, and custom-register writes. Unknown runtime values are rejected; no synthetic ABI shim is substituted.
+Capture with an emulator or debugger capable of recording raw observations.
+Keep the original release read-only and retain its exact outer-release SHA-256
+and byte length. Record the emulator binary/version/hash, configuration hash,
+command-tail hash, input-timeline hash, timestamps, and every path-specific
+required observation. Do not extract, copy, normalise, reorder, or alter
+original media to fit a recorder. ROMs, screenshots, audio, emulator
+configuration, traces, and all commercial media remain user-owned and must
+stay outside Git and packages.
+
+The currently observed portable DOSBox-X build can log DOS and file-I/O calls,
+but is not a debugger build and cannot produce the PC/register/flags/memory
+write trace required for the next Millennium DOS runtime increment. It is not
+valid evidence for a title-to-game transition. Deuteros title execution also
+needs user-supplied legal Kickstart/Workbench evidence: ROM identity/version,
+Exec base and privilege transitions, `OpenLibrary` results, bootstrap memory
+`$12ff4..$12ffb`, graphics calls, and custom-register writes. Unknown runtime
+values are rejected; no synthetic ABI shim is substituted.
+
+After capture, use `tools/record_reference_trace.py` only to assemble
+pre-recorded external evidence into a new user-owned capture directory. It
+accepts absolute, non-symlink regular input files; identity-checks them at
+open; rehashes the recognised source release before and after; copies only the
+external event stream; and writes a manifest plus an `assembled-not-admitted`
+receipt. It neither starts an emulator nor records, replays, normalises, or
+infers events. The output directory must be new.
+
+```sh
+python3 tools/record_reference_trace.py \
+  --source-release /absolute/path/to/user-owned-release.zip \
+  --events /absolute/path/to/external-recorder-events \
+  --metadata /absolute/path/to/capture-metadata.tsv \
+  --output /absolute/path/to/new-capture
+```
+
+Metadata is LF-only UTF-8 `key<TAB>value`. It declares capture provenance
+(`format`, game/platform/language, timestamps, emulator and configuration
+identity, command-tail and input-timeline hashes); the assembler derives event
+and source identity fields and rejects attempts to supply them. V2 metadata
+also declares one registered adapter, which is bound to its exact outer release;
+physical-media adapters additionally bind their source-media and stage hashes.
+Assembly is not admission: use the Project Eon CLI's `--reference-trace`
+validation only after capture is complete. A rejected capture must be retained
+or recollected, never repaired by changing event order, results, timestamps,
+or source identity.
+
+The authoritative complete contracts are the [Reference trace format](https://github.com/yeager/project-eon/blob/main/docs/REFERENCE_TRACE_FORMAT.md), [External reference-trace assembly](https://github.com/yeager/project-eon/blob/main/docs/REFERENCE_TRACE_ASSEMBLY.md), and [preservation hash ledger](https://github.com/yeager/project-eon/blob/main/docs/PRESERVATION.md).
 
 ## Primary records
 
