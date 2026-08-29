@@ -84,7 +84,18 @@ Spanish `EGA640.BIN` (4,630 bytes, SHA-256 `ef031b0b6e720ab2dafc1eb6373ddb76e0ff
 
 For English DOS specifically, pointer-table entries 271, 350, 390, 398, and 399 select raw records at `$12a7`, `$1d88`, `$2aef`, `$2bcd`, and `$2be3`. Their hash-locked printable substrings are `left button / space`, `press space bar to continue...`, `press left button to continue...`, `MOUSE MODE`, and `KEYBOARD MODE`. The static-data loader requests the file, but neither the destination nor an input-dispatch caller is recovered; these strings remain provenance, not host controls.
 
-The Millennium Atari physical dump has a separately hash-locked 368-byte span at `$12420..$1258f` (SHA-256 `6330b762858bb4b1fb0bc17f4f577eca3b1e8de4c078fd3fc01192bcd05a89f7`) containing the corresponding save/load, button, mouse-mode, and keyboard-mode literals. It is not run through an STX decoder or made into a menu/control mapping.
+The Millennium Atari physical dump has a separately hash-locked 368-byte span at `$12420..$1258f` (SHA-256 `6330b762858bb4b1fb0bc17f4f577eca3b1e8de4c078fd3fc01192bcd05a89f7`) containing the corresponding save/load, button, mouse-mode, and keyboard-mode literals. It is not made into a menu/control mapping.
+
+Project Eon now indexes the genuine Disk 1 STX as its physical container: 80
+track records and 800 unique sectors. It returns direct, immutable sector spans
+rather than manufacturing a flat `.st` image. For the supplied disk, T0/H0/S1
+is at container `+$c0` (512 bytes, SHA-256
+`d0601ec6e1bbea0d5f4d5ba37130148e6670225b6337d001f4d4e6b8fc45fd08`), and
+T1/H0/S9 is at `+$1570` (512 bytes, SHA-256
+`096869a11a3f601c587bb915c6c93d7985f8eb2185dc2d0f2839286df9905dad`), with
+the `MILL22B.inf` literal at sector-relative `+$be`. These are container
+provenance facts only: no filesystem, boot path, or executable handoff is
+inferred from them.
 
 ### Deuteros Amiga bundles and Atari binaries
 
