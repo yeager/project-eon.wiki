@@ -21,11 +21,12 @@ Each evidence addition records release/platform/language, file size/hash, disk/a
 When a report reaches a native ABI boundary, `--inspect` names the minimum reference-trace inputs instead of guessing them. Spanish Millennium requires that image's own child return/AL, file-operation, CPU and interrupt trace; no English executable or state is substituted. Millennium Atari requires GEMDOS `Fopen`, TRAP #14/Line-A, configuration-load and codec/palette/planar evidence. Deuteros Atari requires XBIOS `Floprd`, callback frame, dispatch word, and selected-vector D1/D2 returns. These are collection checklists for hash-identified, read-only reference execution, not requests to emulate missing values.
 
 Reference-trace v2 currently admits three strict diagnostics-only adapters:
-English Millennium DOS startup, Deuteros Atari ST boot, and the English
-Millennium Amiga Defjam bootstrap handoff. Each adapter has an exact outer
-release hash, source-site schema, and bounded event grammar. A validated trace
-is provenance only: it never replays events, invokes a native service, or
-becomes runtime input. See [REFERENCE_TRACE_FORMAT.md](https://github.com/yeager/project-eon/blob/main/docs/REFERENCE_TRACE_FORMAT.md).
+English Millennium DOS startup, Deuteros Atari ST boot, the English Millennium
+Amiga Defjam bootstrap handoff, and the Deuteros Amiga title-stage ABI
+boundary. Each adapter has an exact outer release hash, source-site schema, and
+bounded event grammar. A validated trace is provenance only: it never replays
+events, invokes a native service, or becomes runtime input. See
+[REFERENCE_TRACE_FORMAT.md](https://github.com/yeager/project-eon/blob/main/docs/REFERENCE_TRACE_FORMAT.md).
 
 ## Recognised corpus
 

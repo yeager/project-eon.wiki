@@ -39,4 +39,9 @@ asset. Separately installed high-resolution art packs are hash-checked and
 release-bound before an explicit `--inspect --modern-packs <root>` report can
 call them eligible; no pack is currently selected or rendered automatically.
 
+Reference-trace v2 now has strict diagnostics-only adapters for Millennium DOS
+startup, Millennium Amiga bootstrap handoffs, Deuteros Atari boot, and the
+Deuteros Amiga title-stage ABI boundary. A validated trace remains provenance,
+not replay or runtime input.
+
 Controls listed in the technical reference are **Project Eon controls**, not a guessed manual for the original games. Contributions must keep commercial data out of Git and record real-media hashes, byte offsets, runtime addresses, uncertainty, and tamper tests.
