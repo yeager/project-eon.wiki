@@ -18,6 +18,8 @@ Original presentation uses recovered pixels. Modern presentation may add rendere
 
 Each evidence addition records release/platform/language, file size/hash, disk/archive offset, runtime address, byte-range hash, uncertainty, and malformed/tamper test. The authoritative hash ledger is [PRESERVATION.md](https://github.com/yeager/project-eon/blob/main/docs/PRESERVATION.md); method and hypotheses live in [research.md](https://github.com/yeager/project-eon/blob/main/docs/research.md).
 
+When a report reaches a native ABI boundary, `--inspect` names the minimum reference-trace inputs instead of guessing them. Spanish Millennium requires that image's own child return/AL, file-operation, CPU and interrupt trace; no English executable or state is substituted. Millennium Atari requires GEMDOS `Fopen`, TRAP #14/Line-A, configuration-load and codec/palette/planar evidence. Deuteros Atari requires XBIOS `Floprd`, callback frame, dispatch word, and selected-vector D1/D2 returns. These are collection checklists for hash-identified, read-only reference execution, not requests to emulate missing values.
+
 ## Recognised corpus
 
 | Game | Recognised releases | Current runtime boundary |
@@ -91,6 +93,8 @@ Both hash-identified installed drivers give function `$0013` one ABI-independent
 Post-title helper `$1917` has a fixed 15-iteration selector loop. `$18f9` adds unknown `$1181` to accumulator `$18f7`, masks `$03ff`, loads an original byte at that offset, and repeatedly subtracts `$18` from values at least `$24`. Its caller adds one and calls loader `$1712`. This is a bounded potential resource-index path only: state, selected byte, destination buffers and output remain unknown.
 
 Loader `$1712` zero-extends the selected byte, multiplies it by `$0170`, and stores it at `$1341`. It consumes 15 fixed four-byte entries at `$1768..$17a3` (SHA-256 `9c40c1fa63248237383703aa0aaf6659630e8d4fb48bc6ddd1c633ed4d26846f`), copies their two words to local cells, and calls private `INT 91h` function `$0006`. EGA640 `$08a6` and MCGA `$0705` hash-checked entry prefixes clamp ES:BX word `+$10` against `320 - word[+$08]`, returning for a non-positive result. This is a clipping boundary, not a host blit: record ABI, pointers, writes, and visible output remain unknown.
+
+The caller fixes only part of that ES:BX record: `$1712` sets ES=CS and BX=`$1349`; `$174a` stores selected table words at `$134f` (record `+6`) and `$1351` (record `+8`), with related segment cell `$134b` (record `+2`). Codec-2 setup stores decoded height/width at `$1357`/`$1359` (record `+$0e`/`+$10`). Remaining words, pointer provenance, table meaning, composition, and driver writes remain explicit boundaries.
 
 Loader `$1712` zero-extends that selected byte, multiplies it by `$0170`, and stores the result at `$1341`. It consumes 15 fixed four-byte entries at `$1768..$17a3` (SHA-256 `9c40c1fa63248237383703aa0aaf6659630e8d4fb48bc6ddd1c633ed4d26846f`), copies their two words to local cells, and calls private `INT 91h` function `$0006`. This proves index-to-buffer/table setup, not a resource name, coordinates, blit ABI, destination, or visible pixels.
 
