@@ -24,6 +24,19 @@ This wiki keeps verified bytes and code paths separate from observations, hypoth
 
 ## Current status
 
-The current SDL runtime deliberately focuses on verifiable paths: the Millennium English DOS title boundary and Deuteros Amiga opening/title-stage evidence. Other recognised platforms are preserved, scanned, and reported even where gameplay parity is not yet recovered. `2200AD.EXE`, GX canvas selection, game simulation, and save execution remain unrecovered rather than being guessed.
+The SDL launcher uses an explicit game-card → verified-platform-card →
+Original/Modern/Custom route. Original and Modern launch directly; Custom opens
+Modern renderer settings and requires a second explicit start. The current
+runtime deliberately focuses on verifiable paths: the Millennium English DOS
+title boundary and Deuteros Amiga opening/title-stage evidence. Other
+recognised platforms are preserved, scanned, and reported even where gameplay
+parity is not yet recovered. `2200AD.EXE`, GX canvas selection, game
+simulation, and save execution remain unrecovered rather than being guessed.
+
+Modern presentation is renderer-only. Its current deterministic Scale2x
+reconstruction is transient process memory, not an edited or cached game
+asset. Separately installed high-resolution art packs are hash-checked and
+release-bound before an explicit `--inspect --modern-packs <root>` report can
+call them eligible; no pack is currently selected or rendered automatically.
 
 Controls listed in the technical reference are **Project Eon controls**, not a guessed manual for the original games. Contributions must keep commercial data out of Git and record real-media hashes, byte offsets, runtime addresses, uncertainty, and tamper tests.

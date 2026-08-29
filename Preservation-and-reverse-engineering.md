@@ -20,6 +20,13 @@ Each evidence addition records release/platform/language, file size/hash, disk/a
 
 When a report reaches a native ABI boundary, `--inspect` names the minimum reference-trace inputs instead of guessing them. Spanish Millennium requires that image's own child return/AL, file-operation, CPU and interrupt trace; no English executable or state is substituted. Millennium Atari requires GEMDOS `Fopen`, TRAP #14/Line-A, configuration-load and codec/palette/planar evidence. Deuteros Atari requires XBIOS `Floprd`, callback frame, dispatch word, and selected-vector D1/D2 returns. These are collection checklists for hash-identified, read-only reference execution, not requests to emulate missing values.
 
+Reference-trace v2 currently admits three strict diagnostics-only adapters:
+English Millennium DOS startup, Deuteros Atari ST boot, and the English
+Millennium Amiga Defjam bootstrap handoff. Each adapter has an exact outer
+release hash, source-site schema, and bounded event grammar. A validated trace
+is provenance only: it never replays events, invokes a native service, or
+becomes runtime input. See [REFERENCE_TRACE_FORMAT.md](https://github.com/yeager/project-eon/blob/main/docs/REFERENCE_TRACE_FORMAT.md).
+
 ## Recognised corpus
 
 | Game | Recognised releases | Current runtime boundary |
@@ -172,12 +179,12 @@ These are Project Eon SDL controls, **not** an asserted original-game key refere
 
 | Context | Control | Verified effect |
 | --- | --- | --- |
-| Launcher | Left/Right | Select game card |
-| Launcher | Up/Down | Select platform when not forced by CLI |
-| Launcher | Enter, Space, click | Start selected card |
+| Launcher: game cards | Left/Right, Enter, Space, click | Choose the game, then advance to platform cards |
+| Launcher: platform cards | Left/Right, Enter, Space, click | Choose a hash-verified available platform; unavailable cards cannot start |
+| Launcher: presentation cards | Left/Right, Enter, Space, click | Original/Modern start directly; Custom opens settings, then requires explicit start |
 | Launcher | D | Open/refresh scanner |
 | Launcher | F1 | Original/Modern presentation |
-| Project Eon modern presentation | F10 | Open/close host graphics settings; Up/Down selects and Left/Right toggles smooth scaling, scanlines, or frame |
+| Project Eon modern presentation | F10 | Open/close host graphics settings; Up/Down selects and Left/Right changes resolution, aspect ratio, pixel reconstruction, smooth scaling, scanlines, or frame |
 | Launcher | Escape | Quit, or return to menu without direct `--game` |
 | Launcher | Gamepad D-pad Left/Right | Select game card |
 | Launcher | Gamepad D-pad Up/Down | Select platform when not forced by CLI |
@@ -189,6 +196,22 @@ These are Project Eon SDL controls, **not** an asserted original-game key refere
 | Deuteros Amiga opening | Hold gamepad South/A | Same held physical signal as Space/Enter; no additional title/game action is inferred |
 
 The F10 popup is Project Eon renderer chrome, not an original F10 binding. It is consumed before the DOS title poll and changes no original asset, game logic, state, or save. No complete original keyboard/mouse reference, save/load semantics, menu meanings, special-action meanings, or full-game controls have been recovered.
+
+## Modern asset packs
+
+Modern packs are separate user-selected directories, never game-media
+subdirectories. The `pack.eonmodern` manifest binds independently created or
+licensed-derivative external art to one recognised release hash and verifies
+each asset's safe relative path, size, and SHA-256. Discovery is non-recursive
+and rejects symlinks, traversals, malformed manifests, changed files, and
+unknown releases. The current command is report-only:
+
+```sh
+./build/project-eon --data /path/to/original-media --inspect --modern-packs /path/to/packs
+```
+
+It neither installs, selects, decodes, nor renders a pack. The authoritative
+format and future integration gate are in [MODERN_ASSET_PACK_FORMAT.md](https://github.com/yeager/project-eon/blob/main/docs/MODERN_ASSET_PACK_FORMAT.md).
 
 ## Future reference traces
 
