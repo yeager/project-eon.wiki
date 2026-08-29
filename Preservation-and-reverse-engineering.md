@@ -37,6 +37,21 @@ ADF geometry is 80 tracks × 2 sides × 11 sectors × 512 bytes. AmigaDOS carry-
 
 The genuine Millennium Atari FAT12 `MILL22B.INF` (84,720 bytes, SHA-256 `e315b0ec01f2fe429fdce101765577b893d031389c540de1fbe43eca121d53e9`) has an isolated `MILL22E.INF` literal at file `+0x11600`. This records original file-chain provenance only: no proven native open, directory selection, decompression, palette association, planar layout, or display path exists, so Project Eon does not render its packed contents.
 
+### Amiga and Atari ST corpus boundary census
+
+Outer and inner archive labels are catalogue metadata, not release identity. The census below is anchored in complete leaf-image hashes and observed container bytes; names such as `cr`, `a`, or `save` are never treated as original-program semantics.
+
+| Corpus | Container boundary | Admitted entry evidence | Documentation/control status |
+| --- | --- | --- | --- |
+| Millennium Amiga | Six supplied ADFs; raw-sector program path is distinct from the valid Razor filesystem. | Defjam-family bootstrap requests `$24200..$923ff` to `$41000`, then `$16400..$423ff` to `$68000`; the resident span is hash-identified. | No live standalone manual is recognised. Function-key trainer text appears only in altered variants and is not original control evidence. |
+| Deuteros Amiga | Clean system disk is `DOS\0`; clean data disk is `DEU\0`, whose logical block 880 is custom raw data, not an AmigaDOS root. | Clean system boot loads `$5800` to `$20000` and enters `$21734`; title transfer remains separately bounded. | Genuine raw text contains load/save prompts, but no input-dispatcher reference is recovered. |
+| Millennium Atari ST | Physical `.stx` dumps remain physical-media containers; they are not silently converted to flat FAT images. | The hash-identified Equinox FAT12 media admit `MILENIUM.TOS` and the `$77000` bootstrap only; the first `MILL22A.inf` `Fopen` is a GEMDOS boundary. | Visible mouse/keyboard and prompt text has no recovered code-to-input map. |
+| Deuteros Atari ST | The 737,280-byte candidates have BPB-shaped boot sectors, but their apparent root records are not a live FAT12 namespace. | The protected raw boot chain reaches stages through explicit nine-sector reads; XBIOS callbacks and state selection remain boundaries. | No standalone manual is supplied. A separate 1,056,768-byte development/tools disk is excluded from game-control evidence. |
+
+The clean Deuteros Amiga system ADF has a 336-byte embedded text region at ADF `$78bc0..$78d0f` (SHA-256 `66b312b5e7b148bdfe0e43af4d6cc6f4b451ed05f83be8edd7a1e11f17264680`) containing `LOAD`, `Press 'L'`, `SAVE`, and `Press 'S'`. Its framing and input caller remain unknown, so Project Eon does not expose `L` or `S` as reconstructed gameplay controls.
+
+Millennium Atari ST Disk 1 has a distinct physical-dump text span at `$12420..$1258f` (368 bytes, SHA-256 `6330b762858bb4b1fb0bc17f4f577eca3b1e8de4c078fd3fc01192bcd05a89f7`) containing `SAVE GAME`, `LOAD GAME`, `press left button to continue...`, `MOUSE MODE`, and `KEYBOARD MODE`. This is content evidence from leaf SHA-256 `081d8bc102b8c7669c5cb21abace9b08532bc0b34164f11465d0c87b63a422fd`, not a filesystem claim or SDL mapping. It remains inspection-only until physical-track decoding and a caller-connected trace prove its use.
+
 ### Millennium DOS LIB resources
 
 `TITLE.LIB` and `GX.LIB` have a six-byte banked header (count, directory offset, 64 KiB bank) and 12-byte entries (16-bit resource offset, bank, reserved zero, NUL-padded eight-character name). The parser rejects invalid flags/padding, duplicate names, non-monotonic resources and out-of-range data.
