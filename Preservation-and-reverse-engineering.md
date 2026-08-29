@@ -31,6 +31,8 @@ Each evidence addition records release/platform/language, file size/hash, disk/a
 
 Nested ZIP handling bounds output, validates Deflate completion, CRC-32 and SHA-256. FAT12 parsing validates geometry, root directory, cluster-chain bounds and cycles before a file becomes readable. It serves DOS floppies and Millennium Atari ST media; output is never written back.
 
+ZIP recognition rejects multi-disk, ZIP64, and encrypted archives. The central directory must occupy its declared exact range; local header flags, method and filename must agree with it. For ordinary entries, local CRC and size fields agree too. Bit-3 data-descriptor entries retain the central directory as their authority and their decoded payload is still CRC-checked: genuine Spanish `MRTE.IMG` uses this form with zero local CRC/compressed size. No archive is extracted to disk.
+
 The Spanish Millennium DOS image is 720 KiB FAT12 with 512-byte sectors, two sectors/cluster, two FATs and 112 root slots. Names alone are never proof; each range is checked against original media.
 
 ADF geometry is 80 tracks × 2 sides × 11 sectors × 512 bytes. AmigaDOS carry-around checksums are verified where a standard filesystem exists. Deuteros's `DOS\0` system disk and `DEU\0` custom/protected disk are distinct: custom data are never misrepresented as AmigaDOS. Raw track requests remain raw-offset evidence until loader semantics are proven.
@@ -87,6 +89,8 @@ After the nonzero-input exit reaches `$1968`, original code sets AX to five and 
 Both hash-identified installed drivers give function `$0013` one ABI-independent local meaning: EGA640 target `$0d37` and MCGA target `$0905` load VGA status port `$03da`, wait for bit `$08` to clear, then wait for it to set and return. It is an original vertical-retrace wait, recorded without host port I/O or a claim of frame output.
 
 Post-title helper `$1917` has a fixed 15-iteration selector loop. `$18f9` adds unknown `$1181` to accumulator `$18f7`, masks `$03ff`, loads an original byte at that offset, and repeatedly subtracts `$18` from values at least `$24`. Its caller adds one and calls loader `$1712`. This is a bounded potential resource-index path only: state, selected byte, destination buffers and output remain unknown.
+
+Loader `$1712` zero-extends that selected byte, multiplies it by `$0170`, and stores the result at `$1341`. It consumes 15 fixed four-byte entries at `$1768..$17a3` (SHA-256 `9c40c1fa63248237383703aa0aaf6659630e8d4fb48bc6ddd1c633ed4d26846f`), copies their two words to local cells, and calls private `INT 91h` function `$0006`. This proves index-to-buffer/table setup, not a resource name, coordinates, blit ABI, destination, or visible pixels.
 
 F8's `C6 06 30 DA 00` changes private, initially unknown runtime byte `$da30` to zero before any call/conditional branch. It is an evidence overlay, never a COM/save write. F8 preflight/selector/record traces stop at opaque helpers. English-only action `$0b` observes and toggles `$07f9` before opaque helper `$0666`; Spanish shares handler bytes but lacks a proven matching dispatch route. The helper's `$0666..$0681` prefix maps to executable `+0x0566`, is 28 bytes, and hashes to `8dc7586f3809a14f3ed6acd601cd42486841adb9d9cb09d3e9b1ed727329e485`; it stops at `$067b → $05f7` without dereferencing its native segment/table or invoking the helper.
 
