@@ -28,6 +28,12 @@ bounded event grammar. A validated trace is provenance only: it never replays
 events, invokes a native service, or becomes runtime input. See
 [REFERENCE_TRACE_FORMAT.md](https://github.com/yeager/project-eon/blob/main/docs/REFERENCE_TRACE_FORMAT.md).
 
+The public CLI integration test admits every v2 adapter only against its exact
+supplied archive and checks its diagnostic report. This caught and fixed two
+reader defects: checksum field names must admit their decimal suffix, and a
+clean bounded event read is not treated as an I/O failure. It remains a test of
+the evidence reader, not a synthetic game session or replay.
+
 ## Recognised corpus
 
 | Game | Recognised releases | Current runtime boundary |
@@ -87,6 +93,14 @@ Deuteros bundle headers are 60-byte big-endian records with five offsets; first 
 `MILENIUM.TOS` has PRG header `0x601a` and a validated 227-site relocation stream; no selected load base or relocated image is invented. Deuteros Atari vectors/raw load overlap are preserved as byte geometry only; XBIOS/callback/resource semantics are boundaries.
 
 Millennium Atari's hash-locked `Fopen` fall-through begins at target `+$1a` (26 bytes, SHA-256 `663d5f1418326aa9c0efde064ad95bda21c84d7f23241ce3505f21f1f07474d0`). It prepares GEMDOS `Fread` selector `$003f` with buffer `$2a500`, count `$20000`, and OS-owned D0 handle, issues `TRAP #1`, then cleans 12 bytes from the stack. No handle, service result or buffer content is executed, synthesized, or interpreted.
+
+If that original Fread conditionally maps file byte zero to `$2a500`, the
+leading `JMP $2aa88` maps to file `+$588`. The complete `$2aa88..$2aaa9`
+prefix is 34 bytes, SHA-256 `dede20eddbd8015da1d1a4f2f5e53424c2bc2195bff238d830ea24c9f522ea59`.
+Its SR-dependent local branch converges at `JSR $2a51c` and returns into the
+separately bounded `+$5aa` candidate. This is conditional byte/address
+evidence only: Eon does not provide a GEMDOS result, select SR, execute the
+JSR, or infer a platform effect.
 
 ## Execution maps, not gameplay claims
 
