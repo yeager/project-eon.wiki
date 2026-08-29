@@ -264,8 +264,25 @@ unknown releases. The current command is report-only:
 ./build/project-eon --data /path/to/original-media --inspect --modern-packs /path/to/packs
 ```
 
-It neither installs, selects, decodes, nor renders a pack. The authoritative
-format and future integration gate are in [MODERN_ASSET_PACK_FORMAT.md](https://github.com/yeager/project-eon/blob/main/docs/MODERN_ASSET_PACK_FORMAT.md).
+Inspection neither installs, selects, decodes, nor renders a pack. Explicit
+Modern launches may use only two finite, compiled renderer mappings after the
+same release recheck: a 640×400/1280×800 English Millennium DOS P00 title, or
+the English Deuteros Amiga **held-input opening** sequence. The latter requires
+all 82 hash-verified 640×400 or 1280×800 PNG frames at one complete tier; the
+4× tier wins only when it is also complete. Each selected PNG is structurally
+validated and rehashed before upload.
+
+The Deuteros sequence follows existing recovered VM ticks 1–82 only. It does
+not run an animation clock, generate an input event, change audio, alter the
+original source-frame composition, create a title screen, or continue beyond
+the original tick-82 handoff. Tick 82's external frame is displayed only when
+the original VM actually reached that held-input handoff. Original mode never
+opens, decodes, or selects external art. A missing, malformed, changed, or
+partial sequence is rejected as a whole; no mixed per-frame/tier fallback is
+permitted.
+
+The authoritative format and integration boundary are in
+[MODERN_ASSET_PACK_FORMAT.md](https://github.com/yeager/project-eon/blob/main/docs/MODERN_ASSET_PACK_FORMAT.md).
 
 ## Reference-trace capture and assembly
 
