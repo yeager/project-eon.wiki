@@ -78,6 +78,8 @@ Deuteros bundle headers are 60-byte big-endian records with five offsets; first 
 
 `MILENIUM.TOS` has PRG header `0x601a` and a validated 227-site relocation stream; no selected load base or relocated image is invented. Deuteros Atari vectors/raw load overlap are preserved as byte geometry only; XBIOS/callback/resource semantics are boundaries.
 
+Millennium Atari's hash-locked `Fopen` fall-through begins at target `+$1a` (26 bytes, SHA-256 `663d5f1418326aa9c0efde064ad95bda21c84d7f23241ce3505f21f1f07474d0`). It prepares GEMDOS `Fread` selector `$003f` with buffer `$2a500`, count `$20000`, and OS-owned D0 handle, issues `TRAP #1`, then cleans 12 bytes from the stack. No handle, service result or buffer content is executed, synthesized, or interpreted.
+
 ## Execution maps, not gameplay claims
 
 ### Millennium DOS
