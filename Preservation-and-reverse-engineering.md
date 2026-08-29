@@ -120,7 +120,7 @@ Spanish FAT12 uses its own `IBM.COM`, rather than an English launcher. Its calle
 
 The callee's 48-byte local span additionally proves the exact request setup: it inherits the caller's `DS:DX` filename, establishes `ES:BX = CS:$0708`, and calls `INT 21h` with `AX=$4b00`. Its carry branch `$0362 → $0369` skips the local `AH=$4d` child-status query and return. Those are byte-locked register/control-flow facts only: carry, child status, program return and both target ABIs remain unexecuted preservation boundaries.
 
-Spanish `2200AD.EXE` has its own 70-byte, hash-locked startup prefix at `$d2cd` (SHA-256 `acbfcacc4cfac948944e42181f2fe0dfec11b9ab2c9b79b8aff79d958c5469c6`). It establishes `SS=CS`, `SP=$da00`, prepares `AX=$001f` and `ES:BX=CS:$d1bb`, then calls private wrapper `$0124`. If that call returns, `AL==$01` selects `$d1be`; every other value selects `$d1d5`. Project Eon provides no private result, takes neither branch, and creates no Spanish game state.
+Spanish `2200AD.EXE` has its own 70-byte, hash-locked startup prefix at `$d2cd` (SHA-256 `acbfcacc4cfac948944e42181f2fe0dfec11b9ab2c9b79b8aff79d958c5469c6`). It establishes `SS=CS`, `SP=$da00`, prepares `AX=$001f` and `ES:BX=CS:$d1bb`, then calls private wrapper `$0124`. If that call returns, `AL==$01` selects `$d1be`; every other value selects `$d1d2`. Project Eon provides no private result, takes neither branch, and creates no Spanish game state.
 
 ### Millennium Amiga/Atari and Deuteros
 
