@@ -25,13 +25,21 @@ This wiki keeps verified bytes and code paths separate from observations, hypoth
 ## Current status
 
 The SDL launcher uses an explicit game-card → verified-platform-card →
-Original/Modern/Custom route. Original and Modern launch directly; Custom opens
-Modern renderer settings and requires a second explicit start. The current
-runtime deliberately focuses on verifiable paths: the Millennium English DOS
-title boundary and Deuteros Amiga opening/title-stage evidence. Other
-recognised platforms are preserved, scanned, and reported even where gameplay
-parity is not yet recovered. `2200AD.EXE`, GX canvas selection, game
-simulation, and save execution remain unrecovered rather than being guessed.
+release-language (when required) → Original/Modern/Custom route. Original and
+Modern launch directly; Custom opens Modern renderer settings and requires a
+second explicit start. Cards distinguish unavailable media, a required exact
+release selection, and a start-ready identity. Atari cards additionally state
+that their recovered coverage is bootstrap-only: no platform or language is
+silently substituted.
+
+The current runtime deliberately focuses on verifiable paths: Millennium DOS
+renders the original title surface and uses a text-availability handoff, while
+Deuteros Amiga runs its recovered opening to the hash-verified title handoff.
+The latter exposes original RGB4 palette and VM provenance values, rather than
+pretending to execute its unrecovered title screen. Other recognised platforms
+are preserved, scanned, and reported even where gameplay parity is not yet
+recovered. `2200AD.EXE`, GX canvas selection, game simulation, and save
+execution remain unrecovered rather than being guessed.
 
 Modern presentation is renderer-only. Its current deterministic Scale2x
 reconstruction is transient process memory, not an edited or cached game

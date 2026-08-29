@@ -199,6 +199,34 @@ ctest --test-dir build --output-on-failure
 
 `--data` and `--data-dir` are aliases. Defaults are `~/.projecteon` on Linux/macOS and `<install-directory>\data` on Windows; checking a missing default does not create it. Launcher strings use PO catalogues, including Swedish; original in-game text stays in supplied data.
 
+### Current runtime coverage
+
+The launcher only admits a hash-recognised platform/release identity. Its
+unfiltered inspection report separates **admission** from **coverage**:
+`READY / RECOVERED PATH` does not claim complete game parity, and `READY /
+BOOTSTRAP ONLY` is used for Atari ST releases. A card with no recognised media
+is unavailable; a card with multiple verified original editions must receive a
+specific release-language selection before it can start. The project never
+falls back across DOS, Amiga, Atari ST, or original-language identities.
+
+Millennium's DOS save inspector is read-only. It accepts either a direct
+9,538-byte `2200SAVE.I` file or the exact verified English DOS archive, then
+prints the strict envelope and 38 recovered positional records. It neither
+unpacks the archive nor gives unproven gameplay meanings to those record
+fields. The supplied archive and save bytes remain in place.
+
+The Deuteros Amiga opening uses original VM events, original pixels, and the
+known initial audio route. When it reaches the title handoff, scheduling stops
+at that exact boundary. The view may expose raw 20-word RGB4 palette evidence
+and numeric VM provenance, but it does not claim to have allocated a title
+screen, invoked graphics.library, or run the unrecovered Exec/callback path.
+
+For Millennium Atari, execution stops before GEMDOS `Fopen` results; for
+Deuteros Atari, it stops before protected XBIOS/callback/state selection.
+These are intentional, release-specific preservation boundaries. The scanner
+reports the exact physical-media and bootstrap evidence without executing a
+guest OS service.
+
 ## Controls actually evidenced
 
 These are Project Eon SDL controls, **not** an asserted original-game key reference.
