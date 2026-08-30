@@ -251,6 +251,48 @@ These are Project Eon SDL controls, **not** an asserted original-game key refere
 
 The F10 popup is Project Eon renderer chrome, not an original F10 binding. It is consumed before the DOS title poll and changes no original asset, game logic, state, or save. No complete original keyboard/mouse reference, save/load semantics, menu meanings, special-action meanings, or full-game controls have been recovered.
 
+## Read-only physical capture runners
+
+The repository contains two preflight helpers for reviewed external recorders.
+They are evidence-acquisition tools, not Project Eon runtime components or
+emulator distributions. Each requires an absolute path to a new cache output,
+refuses `/tmp`, repository and supplied-media output paths, and requires a
+visible X11/Wayland display. A physical operator must interact with the
+emulator window; headless SDL, debugger routes, playback and recorder-side
+input are not admissible.
+
+The Millennium DOS route admits only the documented English DOS ZIP and a
+reviewed DOSBox-X binary. It rehashes the ZIP before and after a fresh
+`archivemount -o ro` view, requires `ro,nosuid,nodev`, forces the normal CPU
+core, and retains raw event/result/host-input-delivery files outside Git:
+
+```sh
+python3 tools/run_millennium_dos_capture.py \
+  --source-release /absolute/path/to/Millennium-Return-to-Earth_DOS_EN.zip \
+  --recorder /absolute/path/to/reviewed/dosbox-x \
+  --output /home/you/.cache/project-eon-tools/millennium-dos-capture-<UTC>
+```
+
+The Deuteros Amiga route admits only the documented English release ZIP,
+Kickstart 1.3 ZIP and reviewed FS-UAE binary. It independently mounts the
+outer release, each nested disk archive and Kickstart archive with
+`ro,nosuid,nodev,default_permissions`, verifies the clean ADF/ROM hashes and
+sets `floppy_write_protect = 1` for both drives:
+
+```sh
+python3 tools/run_deuteros_amiga_capture.py \
+  --source-release /absolute/path/to/Deuteros-The-Next-Millennium_Amiga_EN.zip \
+  --kickstart-archive '/absolute/path/to/Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[!].zip' \
+  --recorder /absolute/path/to/reviewed/fs-uae \
+  --output /home/you/.cache/project-eon-tools/deuteros-amiga-capture-<UTC>
+```
+
+Neither helper creates an admitted trace or runtime route. Raw recorder output,
+input timeline, configuration, ROMs, screenshots, audio and original media
+remain outside the repository. Independent review and the strict reference
+trace assembler/validator are still required before any captured observation
+can affect an adapter.
+
 ## Modern asset packs
 
 Modern packs are separate user-selected directories, never game-media
@@ -300,14 +342,13 @@ original media to fit a recorder. ROMs, screenshots, audio, emulator
 configuration, traces, and all commercial media remain user-owned and must
 stay outside Git and packages.
 
-The currently observed portable DOSBox-X build can log DOS and file-I/O calls,
-but is not a debugger build and cannot produce the PC/register/flags/memory
-write trace required for the next Millennium DOS runtime increment. It is not
-valid evidence for a title-to-game transition. Deuteros title execution also
-needs user-supplied legal Kickstart/Workbench evidence: ROM identity/version,
-Exec base and privilege transitions, `OpenLibrary` results, bootstrap memory
-`$12ff4..$12ffb`, graphics calls, and custom-register writes. Unknown runtime
-values are rejected; no synthetic ABI shim is substituted.
+The reviewed external DOSBox-X and FS-UAE recorders can retain bounded raw
+observations and physical-input delivery receipts, but no currently retained
+capture proves the full Millennium title-to-game transition or the Deuteros
+title display ABI. Deuteros still needs legal Kickstart evidence plus ordered
+Exec/graphics results, callback frames, display state, physical input, frame
+and audio checkpoints. Unknown runtime values are rejected; no synthetic ABI
+shim is substituted.
 
 After capture, use `tools/record_reference_trace.py` only to assemble
 pre-recorded external evidence into a new user-owned capture directory. It
@@ -345,3 +386,4 @@ The authoritative complete contracts are the [Reference trace format](https://gi
 - [Millennium DOS analysis](https://github.com/yeager/project-eon/blob/main/docs/generated/dos-millennium.md)
 - [Deuteros Amiga boot analysis](https://github.com/yeager/project-eon/blob/main/docs/generated/deuteros-amiga-boot.md)
 - [GX canvas analysis](https://github.com/yeager/project-eon/blob/main/docs/generated/millennium-dos-gx-canvas.md)
+- [Machine-readable disassembly inventory](https://github.com/yeager/project-eon/blob/main/docs/disassembly-inventory.json) — v2 links exact source leaves, spans, candidate-report hashes and entry semantics without publishing executable bytes.

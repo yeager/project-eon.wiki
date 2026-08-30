@@ -12,6 +12,8 @@ This wiki keeps verified bytes and code paths separate from observations, hypoth
 - [Preservation hash ledger](https://github.com/yeager/project-eon/blob/main/docs/PRESERVATION.md) — file offsets, runtime addresses, SHA-256 identities, and uncertainty boundaries.
 - [Research method](https://github.com/yeager/project-eon/blob/main/docs/research.md) — reproducible reverse-engineering process.
 - [Reference-trace capture and assembly](Preservation-and-reverse-engineering#reference-trace-capture-and-assembly) — external evidence retention, assembly, and admission boundary.
+- [Read-only physical capture runners](Preservation-and-reverse-engineering#read-only-physical-capture-runners) — reviewed external-recorder routes for Millennium DOS and Deuteros Amiga.
+- [Machine-readable disassembly inventory](https://github.com/yeager/project-eon/blob/main/docs/disassembly-inventory.json) — hash-bound source spans, report identities, and explicit unresolved edges.
 
 ## Evidence levels
 
