@@ -293,6 +293,35 @@ remain outside the repository. Independent review and the strict reference
 trace assembler/validator are still required before any captured observation
 can affect an adapter.
 
+## Receipt and ledger verification
+
+The runners write receipt v2. Verify a completed external capture without
+opening its original game media:
+
+```sh
+python3 tools/verify_capture_receipt.py \
+  --kind millennium-dos --capture /absolute/cache/millennium-capture
+python3 tools/verify_capture_receipt.py \
+  --kind deuteros-amiga --capture /absolute/cache/deuteros-capture
+```
+
+Receipt v2 binds both the complete recorder-console identity and the bounded
+retained prefix. Older receipt directories stay diagnostic-only and must be
+reproduced, never edited or upgraded in place. A successful receipt check
+proves only the external evidence route; it does not admit a trace or turn an
+unobserved game result into runtime behaviour.
+
+The repository's four preservation ledgers are cross-checked without opening
+any user media:
+
+```sh
+python3 tools/verify_preservation_ledger.py
+```
+
+It requires exact agreement on the recognised release universe, parser and
+recovery mappings, parity vocabulary, disassembly source provenance and span
+bounds. Linux, macOS and Windows CI run this check explicitly.
+
 ## Modern asset packs
 
 Modern packs are separate user-selected directories, never game-media
