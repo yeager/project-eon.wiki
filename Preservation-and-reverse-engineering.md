@@ -301,7 +301,7 @@ can affect an adapter.
 
 ## Receipt and ledger verification
 
-The current runners write Millennium receipt v9 and Deuteros receipt v6.
+The current runners write Millennium receipt v10 and Deuteros receipt v7.
 Verify a completed external capture without opening its original game media:
 
 ```sh
@@ -312,10 +312,14 @@ python3 tools/verify_capture_receipt.py \
 ```
 
 The current receipts bind the complete recorder-console identity and bounded
-retained prefix. Millennium v9 additionally binds its reviewed machine profile,
-private-vector/handler recorder grammar, and bounded host-delivery summary.
-Deuteros v6 additionally binds its reviewed timing profile, raw-PC grammar,
-and bounded host-delivery summary. Older receipt directories stay
+retained prefix. Millennium v10 additionally binds its reviewed machine profile,
+private-vector/handler recorder grammar, bounded host-delivery summary, and an
+explicit host-process early-stop reason after the bounded unhandled-interrupt
+observation. Deuteros v7 additionally binds its reviewed timing profile,
+bounded host-delivery summary, and a raw-PC grammar that distinguishes the
+cycle-exact core's prefetched IR word from the memory word at the observed PC.
+Neither raw word is asserted to be an original-media instruction without
+separate execution evidence. Older receipt directories stay
 diagnostic-only and must be reproduced, never edited or upgraded in place. A
 successful receipt check proves only the external evidence route; it does not
 admit a trace or turn an unobserved game result into runtime behaviour.
