@@ -56,11 +56,14 @@ startup, Millennium Amiga bootstrap handoffs, Deuteros Atari boot, and the
 Deuteros Amiga title-stage ABI boundary. A validated trace remains provenance,
 not replay or runtime input.
 
-Both reviewed external capture routes now emit receipt v2. A receipt binds the
-recognised source, recorder, generated configuration, bounded optional raw
-output, and complete plus retained console identities. It proves the capture
-route's integrity, not game input, an ABI result, a title frame, or gameplay.
-The current no-input captures remain explicit loader/driver boundaries until a
-physical-input title capture supplies the required ordered evidence.
+The reviewed external capture routes currently emit Millennium receipt v9 and
+Deuteros receipt v6. A receipt binds the recognised source, recorder, generated
+configuration, bounded optional raw output, and complete plus retained console
+identities. The Millennium route also binds its private-handler recorder
+grammar; the Deuteros route binds a finite realtime or diagnostic-only warp
+profile. It proves the capture route's integrity, not game input, an ABI
+result, a title frame, timing, or gameplay. The current no-input captures
+remain explicit loader/driver boundaries until a physical-input title capture
+supplies the required ordered evidence.
 
 Controls listed in the technical reference are **Project Eon controls**, not a guessed manual for the original games. Contributions must keep commercial data out of Git and record real-media hashes, byte offsets, runtime addresses, uncertainty, and tamper tests.

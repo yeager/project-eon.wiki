@@ -284,8 +284,14 @@ python3 tools/run_deuteros_amiga_capture.py \
   --source-release /absolute/path/to/Deuteros-The-Next-Millennium_Amiga_EN.zip \
   --kickstart-archive '/absolute/path/to/Kickstart v1.3 r34.005 (1987-12)(Commodore)(A500-A1000-A2000-CDTV)[!].zip' \
   --recorder /absolute/path/to/reviewed/fs-uae \
+  --timing-profile realtime \
   --output /home/you/.cache/project-eon-tools/deuteros-amiga-capture-<UTC>
 ```
+
+`realtime` is the default and the only timing-faithful Deuteros profile. The
+finite `warp` profile is receipt-bound only for separately labelled diagnostic
+reachability work; it cannot establish original timing, gameplay, title-screen
+behaviour, or preservation behaviour.
 
 Neither helper creates an admitted trace or runtime route. Raw recorder output,
 input timeline, configuration, ROMs, screenshots, audio and original media
@@ -295,8 +301,8 @@ can affect an adapter.
 
 ## Receipt and ledger verification
 
-The runners write receipt v2. Verify a completed external capture without
-opening its original game media:
+The current runners write Millennium receipt v9 and Deuteros receipt v6.
+Verify a completed external capture without opening its original game media:
 
 ```sh
 python3 tools/verify_capture_receipt.py \
@@ -305,11 +311,14 @@ python3 tools/verify_capture_receipt.py \
   --kind deuteros-amiga --capture /absolute/cache/deuteros-capture
 ```
 
-Receipt v2 binds both the complete recorder-console identity and the bounded
-retained prefix. Older receipt directories stay diagnostic-only and must be
-reproduced, never edited or upgraded in place. A successful receipt check
-proves only the external evidence route; it does not admit a trace or turn an
-unobserved game result into runtime behaviour.
+The current receipts bind the complete recorder-console identity and bounded
+retained prefix. Millennium v9 additionally binds its reviewed machine profile,
+private-vector/handler recorder grammar, and bounded host-delivery summary.
+Deuteros v6 additionally binds its reviewed timing profile, raw-PC grammar,
+and bounded host-delivery summary. Older receipt directories stay
+diagnostic-only and must be reproduced, never edited or upgraded in place. A
+successful receipt check proves only the external evidence route; it does not
+admit a trace or turn an unobserved game result into runtime behaviour.
 
 The repository's four preservation ledgers are cross-checked without opening
 any user media:
