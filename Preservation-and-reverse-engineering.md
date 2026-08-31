@@ -314,7 +314,9 @@ python3 tools/verify_capture_receipt.py \
 The current receipts bind the complete recorder-console identity and bounded
 retained prefix. Millennium v10 additionally binds its reviewed machine profile,
 private-vector/handler recorder grammar, bounded host-delivery summary, and an
-explicit host-process early-stop reason after the bounded unhandled-interrupt
+explicit host-process early-stop reason only after the complete recorded
+eight-record diagnostic sequence: two Millennium returns, private-vector,
+handler entry/return, two title re-entries, then one unhandled-interrupt
 observation. Deuteros v7 additionally binds its reviewed timing profile,
 bounded host-delivery summary, and a raw-PC grammar that distinguishes the
 cycle-exact core's prefetched IR word from the memory word at the observed PC.
@@ -323,6 +325,17 @@ separate execution evidence. Older receipt directories stay
 diagnostic-only and must be reproduced, never edited or upgraded in place. A
 successful receipt check proves only the external evidence route; it does not
 admit a trace or turn an unobserved game result into runtime behaviour.
+
+Two fresh real-media no-input repetitions were independently accepted on
+2026-08-31 after these receipt boundaries were tightened. The Millennium v10
+repeat retained the same five-event and eight-result identities as the prior
+diagnostic and stopped after the complete ordered sequence; the source archive
+was unchanged after capture. The Deuteros realtime v7 repeat retained the same
+256-record raw-PC identity (128 observations at each `$1fe84` and `$1fe96`),
+with separate IR and memory words, no host-input receipt, and unchanged source
+and Kickstart archive identities. These repeats establish recorder-route
+reproducibility only. They do not establish a title bridge, input acceptance,
+frame, audio, ABI result, timing result, or gameplay behaviour.
 
 The repository's four preservation ledgers are cross-checked without opening
 any user media:
