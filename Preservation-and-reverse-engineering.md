@@ -341,6 +341,14 @@ repeats establish recorder-route
 reproducibility only. They do not establish a title bridge, input acceptance,
 frame, audio, ABI result, timing result, or gameplay behaviour.
 
+A fresh Millennium v11 `svga_s3` run on the same date independently reproduced
+the 367-byte event identity and the byte-exact 786-byte callback-loop receipt,
+with no host-input receipt. It stopped with the explicit external status
+`known-unhandled-interrupt` / `126` after 0.72 seconds, and the recognised
+archive remained unchanged. This confirms only the v11 host-stop contract; it
+does not establish a DOS/private-interrupt ABI, title result, input, frame,
+audio, or gameplay behaviour.
+
 The repository's four preservation ledgers are cross-checked without opening
 any user media:
 
