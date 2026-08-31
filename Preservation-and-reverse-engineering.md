@@ -301,7 +301,7 @@ can affect an adapter.
 
 ## Receipt and ledger verification
 
-The current runners write Millennium receipt v10 and Deuteros receipt v7.
+The current runners write Millennium receipt v11 and Deuteros receipt v8.
 Verify a completed external capture without opening its original game media:
 
 ```sh
@@ -312,15 +312,16 @@ python3 tools/verify_capture_receipt.py \
 ```
 
 The current receipts bind the complete recorder-console identity and bounded
-retained prefix. Millennium v10 additionally binds its reviewed machine profile,
+retained prefix. Millennium v11 additionally binds its reviewed machine profile,
 private-vector/handler recorder grammar, bounded host-delivery summary, and an
-explicit host-process early-stop reason only after the complete recorded
-eight-record diagnostic sequence: two Millennium returns, private-vector,
+explicit host-process early-stop reason only after the complete byte-identical
+eight-record diagnostic receipt: two Millennium returns, private-vector,
 handler entry/return, two title re-entries, then one unhandled-interrupt
 observation. Deuteros v7 additionally binds its reviewed timing profile,
 bounded host-delivery summary, and a raw-PC grammar that distinguishes the
 cycle-exact core's prefetched IR word from the memory word at the observed PC.
-Neither raw word is asserted to be an original-media instruction without
+Deuteros v8 recomputes an opaque per-site summary of those word pairs. Neither
+raw word is asserted to be an original-media instruction without
 separate execution evidence. Older receipt directories stay
 diagnostic-only and must be reproduced, never edited or upgraded in place. A
 successful receipt check proves only the external evidence route; it does not
@@ -333,7 +334,10 @@ diagnostic and stopped after the complete ordered sequence; the source archive
 was unchanged after capture. The Deuteros realtime v7 repeat retained the same
 256-record raw-PC identity (128 observations at each `$1fe84` and `$1fe96`),
 with separate IR and memory words, no host-input receipt, and unchanged source
-and Kickstart archive identities. These repeats establish recorder-route
+and Kickstart archive identities. A fresh Deuteros v8 realtime run independently
+reproduced that same raw-PC identity and its two per-site `7202/7202` and
+`7208/7208` opaque word-pair summaries, with no host-input receipt. These
+repeats establish recorder-route
 reproducibility only. They do not establish a title bridge, input acceptance,
 frame, audio, ABI result, timing result, or gameplay behaviour.
 

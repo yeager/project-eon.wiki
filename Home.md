@@ -56,14 +56,15 @@ startup, Millennium Amiga bootstrap handoffs, Deuteros Atari boot, and the
 Deuteros Amiga title-stage ABI boundary. A validated trace remains provenance,
 not replay or runtime input.
 
-The reviewed external capture routes currently emit Millennium receipt v10 and
-Deuteros receipt v7. A receipt binds the recognised source, recorder, generated
+The reviewed external capture routes currently emit Millennium receipt v11 and
+Deuteros receipt v8. A receipt binds the recognised source, recorder, generated
 configuration, bounded optional raw output, and complete plus retained console
 identities. The Millennium route also binds its private-handler recorder
 grammar and an explicit early-stop reason for its recorded unhandled-interrupt
 boundary; the Deuteros route binds a finite realtime or diagnostic-only warp
 profile and records separate prefetched-IR and memory words at each raw-PC
-observation. It proves the capture route's integrity, not game input, an ABI
+observation, with a canonical opaque per-site word-pair receipt. It proves the
+capture route's integrity, not game input, an ABI
 result, a title frame, timing, or gameplay. The current no-input captures
 remain explicit loader/driver boundaries until a physical-input title capture
 supplies the required ordered evidence.
